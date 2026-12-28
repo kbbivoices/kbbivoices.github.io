@@ -295,7 +295,11 @@ function refreshTalentChoices_() {
 
 function doGet() {
   let out;
-  try { out = buildData_(); } catch (err) { out = { error: String(err) }; }
+  // Alamat ini publik: detail error hanya dicatat di log (Editor Apps Script → Eksekusi), tidak dikirim ke pemanggil.
+  try { out = buildData_(); } catch (err) {
+    console.error(err && err.stack || err);
+    out = { error: 'Gagal menyiapkan data. Lihat log di Apps Script → Eksekusi.' };
+  }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 

@@ -86,6 +86,18 @@ const summary = t => ({
 });
 const homeData = { updated: data.updated, talents: data.talents.map(summary) };
 
+// Bot AI (pelatihan model, asisten & pencarian AI) dilarang; mesin pencari biasa (Google, Bing, dll.) tetap boleh.
+// Catatan: robots.txt hanya dipatuhi bot yang taat aturan; ini sinyal larangan, bukan kunci.
+const AI_BOTS = [
+  'GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Claude-Web', 'anthropic-ai',
+  'Google-Extended', 'GoogleOther', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent', 'Meta-ExternalFetcher',
+  'FacebookBot', 'PerplexityBot', 'Perplexity-User', 'Amazonbot', 'cohere-ai', 'cohere-training-data-crawler', 'MistralAI-User',
+  'DuckAssistBot', 'YouBot', 'AI2Bot', 'Ai2Bot-Dolma', 'Diffbot', 'ImagesiftBot', 'Timpibot', 'omgili', 'omgilibot',
+  'Webzio-Extended', 'PanguBot', 'Kangaroo Bot', 'img2dataset', 'Scrapy', 'iaskspider', 'Brightbot', 'QualifiedBot',
+];
+const robotsTxt = () => AI_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n') +
+  '\n# Mesin pencari biasa\nUser-agent: *\nDisallow: /profil/\nDisallow: /portofolio/\nAllow: /\n';
+
 const tpl = await readFile('site/template.html', 'utf8');
 const version = Date.now().toString(36);
 const homeDesc = 'Kolektif pengisi suara Indonesia untuk dubbing short drama, animasi, commercial, audiobook, buku interaktif, dan narasi. Rekaman remote.';
@@ -93,7 +105,12 @@ const homeDesc = 'Kolektif pengisi suara Indonesia untuk dubbing short drama, an
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp('site/assets', join(OUT, 'assets'), { recursive: true });
-await writeFile(join(OUT, 'data.json'), JSON.stringify(data));
+// Tidak ada data.json publik: tiap halaman membawa datanya sendiri, jadi tidak perlu satu file JSON berisi semua talent
+// (yang sangat mudah diunduh massal untuk scraping).
+await writeFile(join(OUT, 'robots.txt'), robotsTxt());
+await mkdir(join(OUT, '.well-known'), { recursive: true });
+// TDM Reservation Protocol (W3C): pemilik menyatakan hak text & data mining (termasuk pelatihan AI) dicadangkan.
+await writeFile(join(OUT, '.well-known', 'tdmrep.json'), JSON.stringify([{ location: '/*', 'tdm-reservation': 1 }], null, 2) + '\n');
 await writeFile(join(OUT, '.nojekyll'), '');
 
 await writeFile(join(OUT, 'index.html'), page(tpl, {

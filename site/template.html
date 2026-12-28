@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://drive.google.com https://www.tiktok.com https://www.instagram.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
 <link rel="canonical" href="{{URL}}">
@@ -35,9 +39,9 @@
 <main id="app"><noscript><div class="wrap" style="padding-block:40px">Aktifkan JavaScript untuk melihat halaman ini.</div></noscript></main>
 <dialog id="player" aria-label="Player"></dialog>
 
-<footer><div class="wrap">{{FOOT}}</div></footer>
+<footer><div class="wrap">{{FOOT}}<p class="noai" data-i="noAi">Suara, foto, dan konten di halaman ini milik talent yang bersangkutan. Dilarang dipakai untuk pelatihan AI, voice cloning, atau sintesis suara tanpa izin tertulis dari talent.</p></div></footer>
 
-<script>window.KBBI={route:{{ROUTE}},data:{{DATA}}};</script>
+<script type="application/json" id="kbbi-data">{"route":{{ROUTE}},"data":{{DATA}}}</script>
 <script src="/assets/app.js?v={{VERSION}}"></script>
 </body>
 </html>

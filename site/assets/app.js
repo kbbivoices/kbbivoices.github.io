@@ -28,7 +28,7 @@ const I18N={
   catEmpty:"Belum ada judul di kategori ini.",listen:"Dengarkan voice sample",vsEye:"Voice sample",vsH:"Dengarkan suaranya",vidEye:"Video",vidH:"Video & reels",
   plAudio:"Di website asli, pemutar Google Drive muncul di sini dan suaranya bisa langsung diputar. Tombol download tidak tersedia.",
   plVideo:"Di website asli, video {p} diputar di sini.",openOn:"Buka di {p} ↗",close:"Tutup",
-  example:"Contoh",footNote:"Rate card: DM Instagram talent",exampleTalent:"Talent contoh"},
+  example:"Contoh",footNote:"Rate card: DM Instagram talent",noAi:"Suara, foto, dan konten di halaman ini milik talent yang bersangkutan. Dilarang dipakai untuk pelatihan AI, voice cloning, atau sintesis suara tanpa izin tertulis dari talent.",exampleTalent:"Talent contoh"},
  en:{brandSub:"Voice Talent Collective",navHome:"Home",navTalents:"Talent",navHow:"How to book",
   protoB:"Prototype.",protoT:"Aini's profile comes from the sheet and Instagram. Other talents only have Instagram info so far. Parts labelled Example are placeholders.",
   heroEye:"Voice acting collective · Indonesia",heroH:"Voices that <em>bring</em> stories to life.",
@@ -57,7 +57,7 @@ const I18N={
   catEmpty:"No titles in this category yet.",listen:"Listen to voice samples",vsEye:"Voice samples",vsH:"Hear the voice",vidEye:"Video",vidH:"Videos & reels",
   plAudio:"On the live site, the Google Drive player appears here and the sample plays right away. There is no download button.",
   plVideo:"On the live site, the {p} video plays here.",openOn:"Open on {p} ↗",close:"Close",
-  example:"Example",footNote:"Rate cards: DM the talent on Instagram",exampleTalent:"Example talent"},
+  example:"Example",footNote:"Rate cards: DM the talent on Instagram",noAi:"The voices, photos and content on this page belong to the talent. Using them for AI training, voice cloning or voice synthesis without the talent's written permission is prohibited.",exampleTalent:"Example talent"},
  zh:{brandSub:"配音演员团队",navHome:"首页",navTalents:"配音演员",navHow:"预约方式",
   protoB:"原型。",protoT:"Aini 的资料来自表格与 Instagram。其他演员目前仅有 Instagram 信息。标注“示例”的内容为占位。",
   heroEye:"印度尼西亚 · 配音团队",heroH:"用声音<em>演绎</em>故事。",
@@ -86,7 +86,7 @@ const I18N={
   catEmpty:"该类别暂无作品。",listen:"试听样音",vsEye:"样音",vsH:"试听声音",vidEye:"视频",vidH:"视频与 Reels",
   plAudio:"正式网站中，此处显示 Google Drive 播放器，可直接试听，不提供下载按钮。",
   plVideo:"正式网站中，{p} 视频将在此播放。",openOn:"在 {p} 打开 ↗",close:"关闭",
-  example:"示例",footNote:"报价请私信演员 Instagram",exampleTalent:"示例演员"}
+  example:"示例",footNote:"报价请私信演员 Instagram",noAi:"本页面的声音、照片及内容归该演员所有。未经演员书面许可，禁止用于AI训练、声音克隆或语音合成。",exampleTalent:"示例演员"}
 };
 const CATS={drama:{id:"Short Drama",en:"Short Drama",zh:"短剧"},animation:{id:"Animasi",en:"Animation",zh:"动画"},commercial:{id:"Commercial",en:"Commercial",zh:"商业配音"},audiobook:{id:"Audiobook & Dongeng",en:"Audiobook & Stories",zh:"有声书与故事"},interactive:{id:"Edukasi & Interaktif",en:"Educational & Interactive",zh:"教育与互动"},narration:{id:"Narasi",en:"Narration",zh:"旁白解说"}};
 const CAST={main:{id:"Pemeran Utama",en:"Main Character",zh:"主角"},support:{id:"Pemeran Pendukung",en:"Supporting",zh:"配角"},extra:{id:"Figuran",en:"Extra",zh:"群演"},editor:{id:"Editor video",en:"Video editor",zh:"视频剪辑"}};
@@ -95,7 +95,8 @@ Object.assign(I18N.id,{soloSub:"Voice Talent",soloTitle:"Portofolio",rawT:"Raw s
 Object.assign(I18N.en,{soloSub:"Voice Talent",soloTitle:"Portfolio",rawT:"Raw sample · unedited",rawN:"Straight from the mic, no noise reduction or EQ",noTalents:"Talent profiles are on their way.",nfH:"Page not found",nfP:"This link may have changed. Find the talent from the home page.",nfBtn:"Go home",video:"Video",syncYes:"Can record to picture (lip-sync dubbing)"});
 Object.assign(I18N.zh,{soloSub:"配音演员",soloTitle:"作品集",rawT:"原始样音 · 未剪辑",rawN:"麦克风直录，无降噪与均衡处理",noTalents:"演员资料准备中。",nfH:"页面不存在",nfP:"链接可能已更改，请从首页查找演员。",nfBtn:"返回首页",video:"视频",syncYes:"可对画面录音（对口型配音）"});
 
-const KB=window.KBBI||{};
+// Data ada di <script type="application/json" id="kbbi-data"> (bukan script yang dijalankan) supaya CSP bisa melarang semua inline script.
+const KB=(()=>{try{return JSON.parse(document.getElementById("kbbi-data").textContent)}catch(e){return {}}})();
 const ROUTE=KB.route||"home";
 const SOLO=ROUTE.startsWith("solo:");
 const TALENTS=((KB.data&&KB.data.talents)||[]).map(x=>Object.assign({works:[],samples:[],videos:[],tags:[],voice:[],skills:[],clients:[],community:[]},x));

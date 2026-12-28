@@ -270,4 +270,5 @@ button.watch:focus-visible{outline:2px solid var(--sun-ink);outline-offset:2px}
 
 footer{border-top:1px solid var(--line);margin-top:56px}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer .noai{flex-basis:100%;margin:0;font-size:12px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:20}
