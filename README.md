@@ -19,6 +19,7 @@ Google Form ──► Google Sheet ──► Apps Script (alamat data /exec)
 |---|---|
 | `apps-script/` | Script Google Sheet + Form. Panduan: `apps-script/SETUP.md` |
 | `site/` | Tampilan website (`template.html`, `assets/app.css`, `assets/app.js`) |
+| `site/showcase/` | Halaman cerita proyek (`/showcase/`), berdiri sendiri dan tidak ikut data sheet |
 | `scripts/build.mjs` | Mengambil data dan membuat halaman per talent (`/talent/<nama>/`) |
 | `data/sample.json` | Data contoh, dipakai kalau `DATA_URL` belum diisi |
 | `.github/workflows/deploy.yml` | Build & publish otomatis |

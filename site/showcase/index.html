@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumah kecil buat para pengisi suara · KBBI</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Website portofolio pengisi suara yang isinya datang dari Google Form. Cerita, isi halaman, sisi teknis, dan prompt untuk dicoba."><link rel="canonical" href="https://kbbivoices.github.io/showcase/">
+<meta name="robots" content="noai, noimageai"><meta name="tdm-reservation" content="1">
+<meta property="og:type" content="website"><meta property="og:title" content="Rumah kecil buat para pengisi suara"><meta property="og:description" content="Website portofolio pengisi suara yang isinya datang dari Google Form. Cerita, isi halaman, sisi teknis, dan prompt untuk dicoba."><meta property="og:url" content="https://kbbivoices.github.io/showcase/">
+<meta property="og:image" content="https://kbbivoices.github.io/showcase/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%23FFD54A'/%3E%3Cg fill='%23221E12' transform='translate(7 9)'%3E%3Crect x='0' y='6' width='2.6' height='4' rx='1.3'/%3E%3Crect x='4.3' y='3' width='2.6' height='10' rx='1.3'/%3E%3Crect x='8.7' y='0' width='2.6' height='16' rx='1.3'/%3E%3Crect x='13.1' y='4' width='2.6' height='8' rx='1.3'/%3E%3Crect x='17.4' y='6.5' width='2.6' height='3' rx='1.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15130c);--ink:light-dark(#221e12,#f7f1dc);--mut:light-dark(#625a45,#b9b090);--line:light-dark(#e4d9b2,#3d3720);--soft:light-dark(#fff3c4,#2a2412);--sun:#ffd54a;--red:#c9262c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+section,footer{padding:clamp(32px,5vw,64px) max(5vw,16px,calc(50% - 560px))}
+section>*,footer>*{max-width:1120px;margin-inline:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}h1,h2,h3,.nm{font-family:Fredoka,"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}h1,h2{line-height:1.08}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:24px}h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+p{max-width:66ch}a{color:inherit;font-weight:600;text-underline-offset:3px}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 15px;border-radius:99px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#221e12;border-color:#221e12;color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--sun);color:#221e12}
+.intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 32px;align-items:center;margin-bottom:28px}.intro>div{display:grid;gap:16px}.intro svg{width:100%;max-width:340px;height:auto;justify-self:center;display:block}
+.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+.why{background:light-dark(#ffd9e2,#48222e)}.why>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;align-items:center}.why p+p{margin-top:12px}.why h2{margin-bottom:16px}
+.say{display:grid;gap:14px}.say span{background:#fff;color:#221e12;font-weight:600;padding:12px 18px;border-radius:22px 22px 22px 5px;justify-self:start}.say span:nth-child(2){justify-self:end;border-radius:22px 22px 5px 22px;background:#ffd54a}.intro p{font-size:17px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.pane{background:#fff;color:#221e12;border-radius:28px;padding:clamp(16px,2.5vw,26px)}
+.pane.site{background:#221e12;color:#fff}.pane.site button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#221e12}
+.row{display:flex;flex-wrap:wrap;gap:8px}.lab{font-weight:600;margin:16px 0 8px}
+.wave{display:flex;align-items:center;gap:4px;height:72px;margin:20px 0}.wave i{flex:1;background:var(--sun);border-radius:9px}
+.nm{font-size:30px;font-weight:800;line-height:1.1}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;min-height:36px}.tags span{background:#474028;border-radius:99px;padding:5px 13px;font-weight:600}
+.note{font-size:14px;margin-top:14px}
+.flow,.ideas{display:grid;margin-block:0;padding:0;list-style:none}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.flow li{border-top:6px solid var(--sun);padding-top:14px}.flow p,.lim p{color:var(--mut)}
+.ad{background:light-dark(#c9e4ff,#1d3247)}.adh{text-align:center;margin-bottom:28px}.adh h2{margin-bottom:10px}.adh p,.go,.cap{margin-inline:auto}
+.snap{max-width:1160px!important}.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:0 34px;align-items:center}
+.crop{grid-column:2;grid-row:1;background-color:#fffcf0;background-image:url(aini.jpg);background-repeat:no-repeat;background-size:100% auto;border-inline:6px solid #221e12;align-self:stretch;width:100%}
+.sr:first-child .crop{border-top:6px solid #221e12;border-radius:30px 30px 0 0}.sr:last-child .crop{border-bottom:6px solid #221e12;border-radius:0 0 30px 30px}
+.call{position:relative;background:#fff;color:#221e12;border:3px solid #221e12;border-radius:22px;padding:14px 16px;font-size:15px;line-height:1.45;grid-row:1}.call.l{grid-column:1;transform:rotate(-1.5deg)}.call.r{grid-column:3;transform:rotate(1.5deg)}.call.pk{background:#ffc6d3}.call.ye{background:#ffe48a}
+.u1{align-self:start;margin-top:-32px}.u2{align-self:start;margin-top:22px}.call svg{position:absolute;width:60px;height:44px;top:calc(50% - 22px);left:calc(100% - 2px)}.call.r svg{left:auto;right:calc(100% - 2px);transform:scaleX(-1)}
+.go{text-align:center;margin-top:28px}.go a{display:inline-block;background:#221e12;color:#fff;text-decoration:none;border-radius:99px;padding:13px 24px}.cap{text-align:center;font-size:14px;margin-top:12px}
+@media(max-width:940px){.snap{max-width:600px!important}.sr{grid-template-columns:minmax(0,1fr)}.sr .crop{grid-column:1;grid-row:auto;border:4px solid #221e12!important;border-radius:20px!important}.sr .call{grid-column:1;grid-row:auto;margin:22px 0 34px;justify-self:start;max-width:420px}.sr .call.r{justify-self:end}.sr .call+.call{margin-top:-14px}.call svg,.call.r svg{left:calc(50% - 30px);right:auto;top:calc(100% + 1px);transform:rotate(90deg)}.sr .call:has(+.call) svg{display:none}}
+.tek{background:#221e12;color:#fff}.tek p{color:#e2d9bd}.tek h2{color:#ffd54a;margin-bottom:12px}.tek>h3{font-size:24px;margin-block:44px 18px}.tek code{font-size:.92em;color:#ffc6d3}
+.stk{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stk span{background:#fff;color:#221e12;border-radius:16px;padding:9px 15px;font-size:15px}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.sec h3{color:#fff}
+.har{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0}.har li{background:#ffd54a;color:#221e12;border-radius:24px;padding:18px}.har li:nth-child(even){background:#ff9db3}.har li p,.har code{color:#221e12}.har code{font-weight:600}
+.soft{background:var(--soft)}
+.ideas{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ideas li{color:#221e12;border-radius:28px;padding:22px}.ideas li:nth-child(odd){transform:rotate(-1deg)}.ideas li:nth-child(even){transform:rotate(1deg)}.ideas svg{width:76px;height:76px;display:block;margin-bottom:12px}.ideas h3{font-size:20px}
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px auto 0}
+footer{background:var(--sun);color:#221e12}
+@media(max-width:760px){.demo,.lim,.why>div{grid-template-columns:minmax(0,1fr)}.flow,.ideas,.har{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.intro,.ideas,.sec,.har{grid-template-columns:minmax(0,1fr)}.intro svg{max-width:220px}}
+</style></head><body>
+<section class="hero">
+<div class="intro"><div><h1>Rumah kecil buat para pengisi suara</h1>
+<p>Aku bikin website portofolio untuk KBBI, kolektif pengisi suara. Talent tinggal isi Google Form, lalu halamannya jadi sendiri dalam 3 bahasa.</p>
+<p><a href="https://kbbivoices.github.io">Lihat website aslinya: kbbivoices.github.io</a></p></div>
+<svg viewBox="0 0 300 280" role="img" aria-label="Maskot mikrofon tersenyum memakai headphone"><ellipse cx="150" cy="264" rx="70" ry="9" fill="#dfae16"/>
+<g class="bob" stroke="#221e12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M92 168Q62 176 50 146M208 168q30 0 42-34" fill="none"/><path d="M112 172h76l-13 72q-2 10-12 10h-26q-10 0-12-10z" fill="#ff9db3"/><circle cx="150" cy="108" r="74" fill="#fff"/><path d="M73 104a77 77 0 0 1 154 0" fill="none" stroke-width="11"/><rect x="58" y="90" width="26" height="48" rx="13" fill="#ff9db3"/><rect x="216" y="90" width="26" height="48" rx="13" fill="#ff9db3"/><path d="M136 120q14 24 28 0z" fill="#c9262c"/><path d="M139 206h22" fill="none"/></g>
+<g class="bob"><circle cx="122" cy="104" r="8" fill="#221e12"/><circle cx="178" cy="104" r="8" fill="#221e12"/><circle cx="125" cy="101" r="2.6" fill="#fff"/><circle cx="181" cy="101" r="2.6" fill="#fff"/><ellipse cx="106" cy="124" rx="11" ry="7" fill="#ffc2cf"/><ellipse cx="194" cy="124" rx="11" ry="7" fill="#ffc2cf"/></g>
+<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M266 96q12 14 0 30M282 82q24 28 0 58M34 96q-12 14 0 30M18 82q-24 28 0 58"/></g></svg></div>
+<div class="demo"><div class="pane"><h3>Yang diisi talent</h3><p>Coba pilih jawabannya.</p>
+<p class="lab" id="l1">Voice tag</p><div class="row" id="tags" role="group" aria-labelledby="l1"></div>
+<p class="lab" id="l2">Status ketersediaan</p><div class="row" id="av" role="group" aria-labelledby="l2"></div></div>
+<div class="pane site"><div class="row" id="lang" role="group" aria-label="Bahasa tampilan"></div><div class="wave" id="wave" aria-hidden="true"></div>
+<div aria-live="polite"><p class="nm">Nada</p><div class="tags" id="out"></div><p id="st"></p></div></div></div>
+<p class="note">Simulasi kecil dengan talent contoh. Terjemahan pilihannya sama dengan yang dipakai di website.</p>
+</section>
+<section class="why"><div><div><h2>Suaranya sering kita dengar, orangnya jarang kita tahu</h2>
+<p>Mungkin banyak voice over talent yang sudah main atau mengisi suara di macam-macam proyek, tapi belum pernah show off. Bisa jadi karyanya tercecer di banyak link, atau malah belum pernah dikumpulkan.</p>
+<p>Jadi aku pengin ada satu tempat yang gampang diisi, supaya mereka bisa bilang, "Ini lho, yang pernah aku isi."</p></div>
+<div class="say" aria-label="Contoh peran"><span>Aku jadi pemeran utama!</span><span>Aku naratornya, hehe</span><span>Aku Gadis 1. Tetap dihitung, kan?</span></div></div></section>
+<section class="ad"><div class="adh"><h2>Ini lho, isi satu halaman talent</h2><p>Contohnya halaman Aini. Semua isinya datang dari dua Google Form.</p></div>
+<div class="snap" id="snap"></div>
+<p class="go"><a href="https://kbbivoices.github.io/p/aini/">Buka halaman Aini yang asli</a></p><p class="cap">Snapshot 28 Desember 2026. Beberapa bagian dipotong supaya ringkas.</p></section>
+<section class="soft"><h2>Google Sheet jadi CMS-nya</h2><ol class="flow">
+<li><h3>Google Form</h3><p>Satu form untuk profil, satu lagi untuk menambah portofolio.</p></li>
+<li><h3>Google Sheet</h3><p>Jawaban masuk ke sini. Admin mengetik "aktif" untuk menayangkan profil baru.</p></li>
+<li><h3>Apps Script</h3><p>Merapikan isi sheet, menerjemahkan, lalu menyajikannya sebagai JSON.</p></li>
+<li><h3>GitHub Actions</h3><p>Tiap 6 jam mengambil data, membuat halaman statis, dan menayangkannya di GitHub Pages.</p></li></ol></section>
+<section><h2>Hal-hal kecil yang seru waktu bikin ini</h2><ul class="ideas" id="ideas"></ul></section>
+<section class="tek"><h2>Sisi teknisnya</h2><p>Websitenya HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa paket npm, dan tanpa server sendiri.</p>
+<div class="stk"><span><b>Input:</b> Google Form</span><span><b>Data:</b> Google Sheet</span><span><b>Backend:</b> Apps Script</span><span><b>Build:</b> Node.js 22</span><span><b>CI/CD:</b> GitHub Actions</span><span><b>Hosting:</b> GitHub Pages</span></div>
+<h3>Security</h3><div class="sec">
+<div><h3>Hanya kolom yang perlu</h3><p>Apps Script memilih kolom untuk JSON satu per satu. Email pengisi form nggak ikut dikirim ke website.</p></div>
+<div><h3>Isian form dianggap nggak aman</h3><p>Teks di-escape sebelum masuk HTML, link diperiksa, dan nama halaman hanya boleh huruf kecil, angka, dan tanda hubung.</p></div>
+<div><h3>Content Security Policy</h3><p>Script inline diblokir, jadi data disimpan sebagai <code>application/json</code>. Iframe hanya boleh dari YouTube, Drive, TikTok, dan Instagram.</p></div>
+<div><h3>Error nggak bocor</h3><p>Pengunjung hanya mendapat pesan umum. Detailnya dicatat di log Apps Script.</p></div>
+<div><h3>Data nggak dikumpulkan di satu file</h3><p>Dulu ada <code>data.json</code> berisi semua talent. Sekarang tiap halaman profil hanya membawa datanya sendiri.</p></div>
+<div><h3>Suara talent bukan bahan latihan AI</h3><p>Ada <code>robots.txt</code>, sinyal TDM, dan larangan voice cloning. Ini penanda, bukan kunci. Bot yang nakal tetap bisa mengabaikannya.</p></div></div>
+<h3>Harness: cara Claude Code dijaga tetap di jalur</h3><ol class="har">
+<li><h3>Ingat konteks</h3><p>Status proyek dan langkah berikutnya disimpan di memori, jadi sesi baru nggak mulai dari nol.</p></li>
+<li><h3>Cek di lokal</h3><p>Sebelum push terakhir: build dengan data contoh, cek sintaks, lalu pastikan JSON di halaman terbaca.</p></li>
+<li><h3>Manusia memutuskan</h3><p>Claude bertanya dulu sebelum push terakhir ke <code>main</code>. Aku yang bilang iya.</p></li>
+<li><h3>Cek hasil tayang</h3><p>Claude menunggu GitHub Actions selesai, lalu mengecek halaman utama terbuka dan <code>data.json</code> sudah 404.</p></li></ol>
+<p style="margin-top:20px">Yang belum ada: automated test. Pengecekannya masih dijalankan per perubahan, jadi ini PR berikutnya.</p></section>
+<section class="soft"><h2>Yang masih jadi batasan</h2><div class="lim">
+<div><h3>Bukan real-time</h3><p>Data baru bisa butuh sampai 6 jam untuk tampil, kecuali build dijalankan manual.</p></div>
+<div><h3>Apps Script masih manual</h3><p>Kalau kodenya berubah, aku harus tempel ulang di editor Google dan deploy versi baru.</p></div>
+<div><h3>Jadwal bisa berhenti</h3><p>GitHub mematikan jadwal otomatis kalau repo publik nggak ada aktivitas selama 60 hari.</p></div></div></section>
+<section><h2>Kalau mau coba bikin juga</h2><p>Aku juga masih belajar. Semoga prompt awal ini membantu, tinggal diganti sesuai kebutuhan: katalog UMKM, daftar anggota komunitas, atau direktori freelancer.</p>
+<pre id="pr">Buatkan website direktori untuk [komunitas/usaha saya].
+
+- Data diisi lewat Google Form dan tersimpan di Google Sheet.
+- Buat Google Apps Script yang membuat form dan sheet-nya sekaligus, lalu menyajikan data sebagai JSON.
+- Entri baru baru tampil setelah admin mengisi status "aktif" di sheet. Jangan ikutkan email atau data pribadi di JSON.
+- Buat website statis dengan satu halaman per entri, di-deploy ke GitHub Pages lewat GitHub Actions tiap 6 jam.
+- Kalau pengambilan data gagal, build harus gagal supaya versi terakhir tetap tayang.
+- Anggap semua isian form nggak aman: escape teks, validasi link, dan pasang Content Security Policy.
+- Tulis panduan setup langkah demi langkah untuk orang yang bukan programmer.
+
+Mulai dari prototipe tampilannya dulu dengan data contoh.</pre>
+<p style="margin-top:16px"><button id="cp">Salin prompt</button></p></section>
+<footer><p>Dibuat bareng Claude: mulai dari prototipe tampilan, lalu dilanjutkan di Claude Code. Versi pertama masuk repo 17 November 2026, dan halaman mandiri tiap talent menyusul dua hari kemudian.</p></footer>
+<script src="showcase.js"></script></body></html>

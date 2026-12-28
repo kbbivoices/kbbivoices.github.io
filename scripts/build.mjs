@@ -105,6 +105,7 @@ const homeDesc = 'Kolektif pengisi suara Indonesia untuk dubbing short drama, an
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp('site/assets', join(OUT, 'assets'), { recursive: true });
+await cp('site/showcase', join(OUT, 'showcase'), { recursive: true }); // kbbivoices.github.io/showcase/
 // Tidak ada data.json publik: tiap halaman membawa datanya sendiri, jadi tidak perlu satu file JSON berisi semua talent
 // (yang sangat mudah diunduh massal untuk scraping).
 await writeFile(join(OUT, 'robots.txt'), robotsTxt());
