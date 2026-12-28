@@ -36,7 +36,8 @@ Google Form ──► Google Sheet ──► Apps Script (alamat data /exec)
 
 - **Data baru tampil** otomatis maksimal 6 jam setelah form diisi.
   Mau langsung? **Actions → Build & deploy → Run workflow**.
-- **Talent baru** tampil setelah admin mengisi `status (admin)` = `aktif` di sheet.
+- **Talent baru / kiriman ulang** tampil setelah admin mengisi `status (admin)` = `aktif` di sheet.
+- **Portofolio baru** tampil setelah admin mengisi `tampilkan (admin)` = `ya`.
 - **Link profil**: `https://kbbivoices.github.io/talent/<nama-panggilan>/`
 - **Tambah `?lang=zh`** di akhir link untuk mengirim versi Mandarin ke klien China
   (atau `?lang=en` untuk English).

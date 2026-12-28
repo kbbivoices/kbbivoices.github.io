@@ -121,6 +121,7 @@ function updateForms() {
   help(fp, Q.vids, 'Satu video per baris, maksimal 10. Format: Judul | link video | link gambar sampul. Judul & gambar boleh dikosongkan (YouTube: sampul otomatis). Contoh: Kun Kun eps. 3 | https://youtu.be/xxxx. Bisa YouTube, TikTok, Instagram Reels, atau Google Drive.');
   help(fp, Q.reel, 'Video/audio 60–90 detik berisi potongan terbaikmu. Tampil paling atas di profil. Mau pakai gambar sampul sendiri? Format: link video | link gambar (YouTube & video Drive: sampul otomatis).');
   fp.setDescription(DESC_PROFILE); fw.setDescription(DESC_PORTFOLIO); done.push('Deskripsi kedua form (catatan link & izin publikasi)');
+  fw.setConfirmationMessage(CONFIRM_PORTFOLIO); done.push('Pesan setelah mengirim portofolio');
   [[fp, CONSENT_PROFILE], [fw, CONSENT_PORTFOLIO]].forEach(([form, text]) => {
     const it = find(form, CONSENT_TITLE);
     if (it) it.asCheckboxItem().setChoiceValues([text]).setRequired(true);
@@ -180,6 +181,7 @@ const DESC_PROFILE =
   'Semua link Google Drive harus bisa dibuka "Siapa saja yang memiliki link". Kolom yang tidak wajib boleh dikosongkan.\n\n' + DISCLAIMER;
 const DESC_PORTFOLIO =
   'Satu pengiriman = satu judul. Kirim lagi untuk menambah judul berikutnya. Link edit dikirim ke email setelah submit.\n\n' + DISCLAIMER;
+const CONFIRM_PORTFOLIO = 'Tersimpan! Judul ini tampil di website setelah dicek admin. Kirim lagi untuk menambah judul lain.';
 const CONSENT_TITLE = 'Pernyataan';
 const CONSENT_PROFILE = 'Voice sample, video, foto, dan link yang saya kirim boleh dipublikasikan (sudah ada izin bila perlu), dan file-nya saya kelola sendiri.';
 const CONSENT_PORTFOLIO = 'Karya ini sudah boleh dipublikasikan (sudah tayang / sudah ada izin dari klien atau PH), dan file-nya saya kelola sendiri.';
@@ -243,7 +245,7 @@ function buildProfileForm_() {
 
 function buildPortfolioForm_() {
   const f = baseForm_('KBBI – Tambah Portofolio', DESC_PORTFOLIO,
-    'Tersimpan! Judul ini tampil di website pada update berikutnya. Kirim lagi untuk menambah judul lain.');
+    CONFIRM_PORTFOLIO);
   f.addListItem().setTitle(P.talent).setChoiceValues(CFG.defaultTalents).setRequired(true)
     .setHelpText('Namamu tidak ada? Isi dulu form Profil Talent.');
   choice_(f, P.cat, '', CATS.map(c => c[1]), true);
@@ -271,8 +273,8 @@ function handleFormSubmit(e) {
       subject: isProfile ? 'KBBI – link edit profil kamu' : 'KBBI – link edit portofolio',
       body: 'Halo!\n\nTerima kasih sudah mengisi ' + (isProfile ? 'profil' : 'portofolio') + ' untuk website KBBI.\n' +
         'Simpan email ini. Kalau mau mengubah jawaban, buka link berikut:\n\n' + e.response.getEditResponseUrl() + '\n\n' +
-        (isProfile ? 'Profil baru tampil setelah dicek admin. ' : '') +
-        'Perubahan muncul di website pada update berikutnya (maksimal 6 jam).\n\n— KBBI',
+        (isProfile ? 'Profil' : 'Portofolio') + ' baru tampil setelah dicek admin. ' +
+        'Setelah disetujui, muncul di website pada update berikutnya (maksimal 6 jam).\n\n— KBBI',
     });
   }
   if (isProfile) refreshTalentChoices_();
@@ -307,16 +309,19 @@ function buildData_() {
   const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
   const T = new Translator_(ss.getSheetByName('terjemahan'));
 
-  // Profil terbaru per talent. Status = status terakhir yang diisi admin untuk talent itu.
+  // Per talent dipakai baris terbaru yang SUDAH diberi status oleh admin. Baris tanpa status diabaikan,
+  // jadi kiriman baru dengan nama yang sama tidak bisa menimpa profil yang sedang tayang.
+  // aktif = isi baris itu tayang; nonaktif = talent disembunyikan.
   const latest = {}, status = {}, order = [];
   readRows_(ss.getSheetByName('talents')).sort((a, b) => a._ts - b._ts).forEach(r => {
     const name = str_(r[Q.name]);
     if (!name) return;
+    const st = str_(r[ADMIN.status]).toLowerCase();
+    if (!st) return;
     const slug = slugify_(name);
     if (!latest[slug]) order.push(slug);
     latest[slug] = r;
-    const st = str_(r[ADMIN.status]).toLowerCase();
-    if (st) status[slug] = st;
+    status[slug] = st;
   });
 
   const talents = order.filter(s => status[s] === 'aktif').map(s => talentObj_(s, latest[s], T));
@@ -324,7 +329,7 @@ function buildData_() {
   talents.forEach(t => { bySlug[t.slug] = t; });
 
   readRows_(ss.getSheetByName('portfolio')).forEach(r => {
-    if (str_(r[ADMIN.show]).toLowerCase() === 'tidak') return;
+    if (str_(r[ADMIN.show]).toLowerCase() !== 'ya') return; // kosong = belum disetujui admin
     const t = bySlug[slugify_(str_(r[P.talent]))];
     const w = t && workObj_(r, T);
     if (w) t.works.push(w);
@@ -550,6 +555,6 @@ function seedAini_(shTalents, shPortfolio) {
     ['Edukasi & Interaktif', 'Baby Bus Encyclopedia', '', 'Lia', 'Pemeran Utama', '', '', 'Buku bunyi interaktif · dry dubbing'],
   ].forEach(w => writeRow_(shPortfolio, {
     [P.talent]: 'Aini', [P.cat]: w[0], [P.title]: w[1], [P.orig]: w[2], [P.role]: w[3], [P.cast]: w[4],
-    [P.platform]: w[5], [P.link]: w[6], [P.note]: w[7],
+    [P.platform]: w[5], [P.link]: w[6], [P.note]: w[7], [ADMIN.show]: 'ya',
   }));
 }

@@ -44,7 +44,10 @@ Setiap pengirim otomatis menerima email berisi **link untuk mengedit jawabannya*
 ## Tugas admin (kamu)
 - **Profil baru masuk** → buka tab `talents`, isi kolom **status (admin)** = `aktif`.
   Profil hanya tampil di website kalau statusnya `aktif`. Isi `nonaktif` untuk menyembunyikan.
-- **Sembunyikan satu portofolio** → tab `portfolio`, kolom **tampilkan (admin)** = `tidak`.
+- **Kiriman ulang dengan nama yang sama** → tidak tayang sebelum baris barunya diberi `aktif`; profil lama tetap tampil.
+  Kiriman mencurigakan: biarkan kosong atau hapus barisnya. Jangan isi `nonaktif`, karena itu menyembunyikan talent-nya.
+- **Portofolio baru masuk** → tab `portfolio`, isi kolom **tampilkan (admin)** = `ya`. Kosong atau `tidak` = tidak tampil.
+- **Edit lewat link di email** mengubah baris yang sama, jadi baris yang sudah disetujui tetap tayang tanpa dicek ulang.
 - **Terjemahan aneh** → tab `terjemahan`, perbaiki langsung di kolom `en` / `zh`.
   Contoh: nama peran "Dia" bisa diterjemahkan jadi "She" — ganti kembali jadi "Dia".
 - **Ubah data Aini** → edit langsung di sheet (data awal Aini tidak punya link edit form).
